@@ -1,5 +1,7 @@
 name: ci
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -21,7 +23,7 @@ jobs:
         run: python3 _system/scripts/refresh_check.py $(cat tests/ttl_files.txt)
       - name: plugin validate
         run: |
-          npm i -g @anthropic-ai/claude-code
+          npm i -g @anthropic-ai/claude-code@2.1.358
           claude plugin validate .claude-plugin/plugin.json
           claude plugin validate .claude-plugin/marketplace.json
           claude plugin validate skills
